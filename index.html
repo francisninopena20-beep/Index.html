@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>For Jodie ❤️</title>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Georgia&display=swap" rel="stylesheet">
 <style>
@@ -23,12 +23,18 @@
     font-family: "Georgia", serif;
     background: radial-gradient(circle at 30% 20%, #ffe4ec, #ffd0dd 45%, #f7b7c9);
     perspective: 1500px;
-    overflow: hidden; /* Prevents scrolling */
+    overflow: hidden;
     padding: 10px;
   }
 
-  /* Forces the postcard shape on all devices */
-  .stage { position: relative; width: 98vw; max-width: 1000px; height: 75vh; max-height: 700px; min-height: 300px; }
+  /* FORCES A WIDE RECTANGLE BASED ON WIDTH, NOT HEIGHT */
+  .stage { 
+    position: relative; 
+    width: 98vw; 
+    max-width: 900px; 
+    aspect-ratio: 1.5 / 1; /* This is the magic line */
+    max-height: 90vh;
+  }
   
   .postcard {
     position: absolute; inset: 0;
@@ -48,53 +54,52 @@
     overflow: hidden;
   }
 
-  /* FRONT OF POSTCARD */
   .front {
     background: radial-gradient(circle at 50% 45%, rgba(255,255,255,.55), transparent 60%), linear-gradient(135deg, var(--blush), var(--cream) 45%, #ffe9d6);
     border: 3px solid var(--gold);
     display: grid;
     place-items: center;
     text-align: center;
-    padding: 20px;
+    padding: 10px;
   }
   .front::before {
     content: "";
-    position: absolute; inset: 14px;
+    position: absolute; inset: 10px;
     border: 1px dashed rgba(212,175,55,.6);
     border-radius: 12px;
     pointer-events: none;
   }
   
-  .sprig { position: absolute; top: 15px; left: 15px; font-size: 1.5rem; color: var(--evergreen); opacity: 0.7; }
+  .sprig { position: absolute; top: 10px; left: 10px; font-size: 1.2rem; color: var(--evergreen); opacity: 0.7; }
   .stamp {
-    position: absolute; top: 15px; right: 15px;
-    width: 50px; height: 60px;
+    position: absolute; top: 10px; right: 10px;
+    width: 40px; height: 50px;
     background: linear-gradient(135deg, var(--rose), var(--berry));
     border: 2px dotted var(--cream);
     border-radius: 6px;
     display: grid; place-items: center;
-    color: var(--cream); font-size: 20px;
+    color: var(--cream); font-size: 16px;
     box-shadow: 0 6px 14px rgba(122,31,61,.25);
     transform: rotate(6deg);
   }
   
   .seal {
-    width: 100px; height: 100px; border-radius: 50%;
+    width: 80px; height: 80px; border-radius: 50%;
     background: radial-gradient(circle at 35% 30%, #ffe9a8, var(--gold) 60%, #b8912a);
     display: grid; place-items: center;
-    font-size: 45px; color: #fff;
+    font-size: 35px; color: #fff;
     box-shadow: 0 12px 30px rgba(212,175,55,.5), inset 0 -6px 14px rgba(0,0,0,.15);
     transition: all 0.3s ease;
+    margin: 0 auto;
   }
   
   .seal.unlocked { animation: pulse 2.4s ease-in-out infinite; }
   .seal.locked { filter: grayscale(0.6); opacity: 0.8; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
   @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
   
-  .to { margin-top: 15px; font-family: "Caveat", cursive; font-size: clamp(1.5rem, 4vw, 3rem); color: var(--berry); }
-  .hint { margin-top: 6px; font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: rgba(122,31,61,.65); min-height: 1.2em; }
+  .to { margin-top: 10px; font-family: "Caveat", cursive; font-size: clamp(1.2rem, 4vw, 2.5rem); color: var(--berry); }
+  .hint { margin-top: 5px; font-size: .6rem; letter-spacing: .18em; text-transform: uppercase; color: rgba(122,31,61,.65); min-height: 1.2em; }
 
-  /* INSIDE OF POSTCARD */
   .back {
     transform: rotateY(180deg);
     background: var(--cream);
@@ -117,7 +122,6 @@
   .polaroid img { width: 100%; height: 100%; object-fit: cover; background: #f0f0f0; }
   .polaroid:hover { transform: scale(1.05) rotate(0deg) !important; z-index: 50; }
 
-  /* Hand-picked photo scatter positions */
   .p1  { top: 4%;  left: 4%;  width: 15%; height: 24%; transform: rotate(-6deg); }
   .p2  { top: 6%;  left: 24%; width: 13%; height: 20%; transform: rotate(4deg); }
   .p3  { top: 4%;  right: 4%; width: 16%; height: 26%; transform: rotate(7deg); }
@@ -134,7 +138,6 @@
   .p14 { top: 2%; left: 40%; width: 11%; height: 16%; transform: rotate(-8deg); }
   .p15 { bottom: 2%; right: 40%; width: 11%; height: 16%; transform: rotate(7deg); }
 
-  /* Center Letter Box */
   .letter-card {
     position: absolute;
     top: 50%; left: 50%;
@@ -144,7 +147,7 @@
     background: rgba(255, 248, 240, 0.95);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    padding: 15px;
+    padding: 10px;
     border-radius: 12px;
     border: 1px solid rgba(212,175,55,0.4);
     box-shadow: 0 10px 30px rgba(122,31,61,0.15);
@@ -152,13 +155,13 @@
     z-index: 10;
   }
   .letter-text {
-    font-size: clamp(0.6rem, 1.5vw, 0.95rem);
-    line-height: 1.6;
+    font-size: clamp(0.5rem, 1.8vw, 0.9rem);
+    line-height: 1.5;
     color: var(--berry);
     white-space: pre-wrap;
   }
   .letter-text b { color: var(--rose); }
-  .sig { display: block; margin-top: 15px; font-family: "Caveat", cursive; font-size: 1.5rem; color: var(--rose); text-align: right; }
+  .sig { display: block; margin-top: 10px; font-family: "Caveat", cursive; font-size: 1.2rem; color: var(--rose); text-align: right; }
 
   .hearts { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
   .heart { position: absolute; bottom: -40px; font-size: 18px; color: var(--rose); opacity: 0.5; animation: floatUp linear infinite; }
@@ -255,4 +258,4 @@ Thank you for being part of my life and making me happy in ways you probably don
   setInterval(spawnHeart, 450);
 </script>
 </body>
-  </html>
+</html>
