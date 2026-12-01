@@ -24,11 +24,11 @@
     background: radial-gradient(circle at 30% 20%, #ffe4ec, #ffd0dd 45%, #f7b7c9);
     perspective: 1500px;
     overflow-x: hidden;
-    padding: 20px;
+    padding: 10px; /* Reduced padding so it fits better */
   }
 
-  /* FIXED THE HEIGHT SO IT FITS ON PHONES */
-  .stage { position: relative; width: min(900px, 96vw); min-height: min(650px, 85vh); }
+  /* This forces the postcard shape even on mobile */
+  .stage { position: relative; width: 96vw; max-width: 900px; height: 60vh; min-height: 400px; }
   
   .postcard {
     position: absolute; inset: 0;
@@ -49,14 +49,12 @@
   }
 
   .front {
-    background:
-      radial-gradient(circle at 50% 45%, rgba(255,255,255,.55), transparent 60%),
-      linear-gradient(135deg, var(--blush), var(--cream) 45%, #ffe9d6);
+    background: radial-gradient(circle at 50% 45%, rgba(255,255,255,.55), transparent 60%), linear-gradient(135deg, var(--blush), var(--cream) 45%, #ffe9d6);
     border: 3px solid var(--gold);
     display: grid;
     place-items: center;
     text-align: center;
-    padding: 30px;
+    padding: 20px;
   }
   .front::before {
     content: "";
@@ -66,52 +64,34 @@
     pointer-events: none;
   }
   
-  .sprig { position: absolute; top: 20px; left: 20px; font-size: 2rem; color: var(--evergreen); opacity: 0.7; }
-
+  .sprig { position: absolute; top: 15px; left: 15px; font-size: 1.5rem; color: var(--evergreen); opacity: 0.7; }
   .stamp {
-    position: absolute; top: 18px; right: 18px;
-    width: 64px; height: 76px;
+    position: absolute; top: 15px; right: 15px;
+    width: 50px; height: 60px;
     background: linear-gradient(135deg, var(--rose), var(--berry));
-    border: 3px dotted var(--cream);
+    border: 2px dotted var(--cream);
     border-radius: 6px;
     display: grid; place-items: center;
-    color: var(--cream); font-size: 26px;
+    color: var(--cream); font-size: 20px;
     box-shadow: 0 6px 14px rgba(122,31,61,.25);
     transform: rotate(6deg);
   }
   
   .seal {
-    width: 120px; height: 120px; border-radius: 50%;
+    width: 100px; height: 100px; border-radius: 50%;
     background: radial-gradient(circle at 35% 30%, #ffe9a8, var(--gold) 60%, #b8912a);
     display: grid; place-items: center;
-    font-size: 55px; color: #fff;
+    font-size: 45px; color: #fff;
     box-shadow: 0 12px 30px rgba(212,175,55,.5), inset 0 -6px 14px rgba(0,0,0,.15);
     transition: all 0.3s ease;
   }
   
   .seal.unlocked { animation: pulse 2.4s ease-in-out infinite; }
   .seal.locked { filter: grayscale(0.6); opacity: 0.8; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
-
-  @keyframes pulse {
-    0%,100% { transform: scale(1); }
-    50% { transform: scale(1.06); }
-  }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
   
-  .to {
-    margin-top: 24px;
-    font-family: "Caveat", cursive;
-    font-size: clamp(2rem, 4vw, 3rem);
-    color: var(--berry);
-  }
-  
-  .hint {
-    margin-top: 6px;
-    font-size: .8rem;
-    letter-spacing: .18em;
-    text-transform: uppercase;
-    color: rgba(122,31,61,.65);
-    min-height: 1.2em;
-  }
+  .to { margin-top: 15px; font-family: "Caveat", cursive; font-size: clamp(1.5rem, 4vw, 3rem); color: var(--berry); }
+  .hint { margin-top: 6px; font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: rgba(122,31,61,.65); min-height: 1.2em; }
 
   .back {
     transform: rotateY(180deg);
@@ -126,45 +106,42 @@
   .polaroid {
     position: absolute;
     background: #fff;
-    padding: 8px 8px 24px 8px;
+    padding: 5px 5px 15px 5px;
     box-shadow: 0 8px 20px rgba(122,31,61,0.2);
     border: 1px solid #eee;
     pointer-events: auto;
     transition: transform 0.3s ease;
   }
-  .polaroid img {
-    width: 100%; height: 100%;
-    object-fit: cover;
-    background: #f0f0f0;
-  }
+  .polaroid img { width: 100%; height: 100%; object-fit: cover; background: #f0f0f0; }
   .polaroid:hover { transform: scale(1.05) rotate(0deg) !important; z-index: 50; }
 
-  .p1  { top: 4%;  left: 4%;  width: 14%; height: 22%; transform: rotate(-6deg); }
-  .p2  { top: 6%;  left: 22%; width: 12%; height: 18%; transform: rotate(4deg); }
-  .p3  { top: 4%;  right: 4%; width: 15%; height: 24%; transform: rotate(7deg); }
-  .p4  { top: 25%; left: 2%;  width: 13%; height: 20%; transform: rotate(-9deg); }
-  .p5  { top: 38%; right: 2%; width: 14%; height: 22%; transform: rotate(5deg); }
+  /* Adjusted positions so they fit nicely in a smaller box */
+  .p1  { top: 4%;  left: 4%;  width: 15%; height: 24%; transform: rotate(-6deg); }
+  .p2  { top: 6%;  left: 24%; width: 13%; height: 20%; transform: rotate(4deg); }
+  .p3  { top: 4%;  right: 4%; width: 16%; height: 26%; transform: rotate(7deg); }
+  .p4  { top: 28%; left: 2%;  width: 14%; height: 22%; transform: rotate(-9deg); }
+  .p5  { top: 38%; right: 2%; width: 15%; height: 24%; transform: rotate(5deg); }
   .p6  { bottom: 4%; left: 5%; width: 16%; height: 25%; transform: rotate(8deg); }
-  .p7  { bottom: 6%; left: 25%; width: 13%; height: 20%; transform: rotate(-4deg); }
-  .p8  { bottom: 4%; right: 5%; width: 15%; height: 24%; transform: rotate(-7deg); }
-  .p9  { bottom: 8%; right: 25%; width: 12%; height: 18%; transform: rotate(6deg); }
-  .p10 { top: 10%; left: 10%; width: 11%; height: 17%; transform: rotate(-3deg); z-index: -1; opacity: 0.8;}
-  .p11 { top: 15%; right: 8%; width: 12%; height: 18%; transform: rotate(10deg); z-index: -1; opacity: 0.8;}
-  .p12 { bottom: 12%; left: 12%; width: 11%; height: 17%; transform: rotate(-5deg); z-index: -1; opacity: 0.8;}
-  .p13 { bottom: 15%; right: 12%; width: 12%; height: 18%; transform: rotate(4deg); z-index: -1; opacity: 0.8;}
-  .p14 { top: 2%; left: 40%; width: 10%; height: 15%; transform: rotate(-8deg); }
-  .p15 { bottom: 2%; right: 40%; width: 10%; height: 15%; transform: rotate(7deg); }
+  .p7  { bottom: 6%; left: 26%; width: 14%; height: 22%; transform: rotate(-4deg); }
+  .p8  { bottom: 4%; right: 5%; width: 16%; height: 25%; transform: rotate(-7deg); }
+  .p9  { bottom: 8%; right: 26%; width: 13%; height: 20%; transform: rotate(6deg); }
+  .p10 { top: 12%; left: 12%; width: 12%; height: 18%; transform: rotate(-3deg); z-index: -1; opacity: 0.8;}
+  .p11 { top: 18%; right: 10%; width: 13%; height: 20%; transform: rotate(10deg); z-index: -1; opacity: 0.8;}
+  .p12 { bottom: 14%; left: 12%; width: 12%; height: 18%; transform: rotate(-5deg); z-index: -1; opacity: 0.8;}
+  .p13 { bottom: 18%; right: 12%; width: 13%; height: 20%; transform: rotate(4deg); z-index: -1; opacity: 0.8;}
+  .p14 { top: 2%; left: 40%; width: 11%; height: 16%; transform: rotate(-8deg); }
+  .p15 { bottom: 2%; right: 40%; width: 11%; height: 16%; transform: rotate(7deg); }
 
   .letter-card {
     position: absolute;
     top: 50%; left: 50%;
     transform: translate(-50%, -50%);
-    width: 48%;
-    max-height: 80%;
-    background: rgba(255, 248, 240, 0.92);
+    width: 46%;
+    max-height: 85%;
+    background: rgba(255, 248, 240, 0.95);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    padding: 30px;
+    padding: 15px;
     border-radius: 12px;
     border: 1px solid rgba(212,175,55,0.4);
     box-shadow: 0 10px 30px rgba(122,31,61,0.15);
@@ -172,32 +149,13 @@
     z-index: 10;
   }
   .letter-text {
-    font-size: clamp(0.8rem, 1.5vw, 1.05rem);
-    line-height: 1.8;
+    font-size: clamp(0.65rem, 1.5vw, 1rem);
+    line-height: 1.6;
     color: var(--berry);
     white-space: pre-wrap;
   }
   .letter-text b { color: var(--rose); }
-  .sig {
-    display: block;
-    margin-top: 20px;
-    font-family: "Caveat", cursive;
-    font-size: 1.8rem;
-    color: var(--rose);
-    text-align: right;
-  }
-
-  @media (max-width: 800px) {
-    .stage { height: auto; min-height: 85vh; aspect-ratio: auto; }
-    .postcard { position: relative; height: 100%; }
-    .back { display: flex; flex-direction: column; overflow-y: auto; padding: 20px; }
-    .letter-card { position: relative; top: auto; left: auto; transform: none; width: 100%; max-height: none; margin-bottom: 20px; order: -1; }
-    .photo-layer { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; pointer-events: auto; padding-bottom: 20px; }
-    .polaroid { position: relative !important; top: auto !important; left: auto !important; right: auto !important; bottom: auto !important; width: 45% !important; height: 140px !important; transform: rotate(calc(var(--r, 0) * 1deg)) !important; margin: 5px; }
-    .polaroid:nth-child(even) { --r: 4; }
-    .polaroid:nth-child(odd) { --r: -4; }
-    .polaroid:nth-child(3n) { --r: 2; }
-  }
+  .sig { display: block; margin-top: 15px; font-family: "Caveat", cursive; font-size: 1.5rem; color: var(--rose); text-align: right; }
 
   .hearts { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
   .heart { position: absolute; bottom: -40px; font-size: 18px; color: var(--rose); opacity: 0.5; animation: floatUp linear infinite; }
@@ -262,75 +220,36 @@ Thank you for being part of my life and making me happy in ways you probably don
   const statusText = document.getElementById('statusText');
   const isTestMode = window.location.search.includes('test');
 
-  function getTargetDate() {
-    const now = new Date();
-    return new Date(`${now.getFullYear()}-12-03T00:00:00+08:00`);
-  }
-
+  function getTargetDate() { const now = new Date(); return new Date(`${now.getFullYear()}-12-03T00:00:00+08:00`); }
   function checkLock() {
     if (isTestMode) { unlockCard(); return; }
-    const now = new Date();
-    let target = getTargetDate();
-    if (now > target && now.getMonth() === 11 && now.getDate() > 3) {
-      target = new Date(`${now.getFullYear() + 1}-12-03T00:00:00+08:00`);
-    }
+    const now = new Date(); let target = getTargetDate();
+    if (now > target && now.getMonth() === 11 && now.getDate() > 3) { target = new Date(`${now.getFullYear() + 1}-12-03T00:00:00+08:00`); }
     if (now >= target) { unlockCard(); } else { lockCard(target, now); }
   }
-
-  function unlockCard() {
-    card.classList.remove('locked');
-    sealIcon.classList.remove('locked');
-    sealIcon.classList.add('unlocked');
-    sealIcon.textContent = '❤';
-    statusText.textContent = 'Tap to open';
-    statusText.style.color = 'var(--rose)';
-    statusText.style.fontWeight = 'bold';
-  }
-
+  function unlockCard() { card.classList.remove('locked'); sealIcon.classList.remove('locked'); sealIcon.classList.add('unlocked'); sealIcon.textContent = '❤'; statusText.textContent = 'Tap to open'; statusText.style.color = 'var(--rose)'; statusText.style.fontWeight = 'bold'; }
   function lockCard(target, now) {
-    card.classList.add('locked');
-    sealIcon.classList.add('locked');
-    sealIcon.classList.remove('unlocked');
-    sealIcon.textContent = '🔒';
-    const diff = target - now;
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const minutes = Math.floor((diff / 1000 / 60) % 60);
-    const seconds = Math.floor((diff / 1000) % 60);
+    card.classList.add('locked'); sealIcon.classList.add('locked'); sealIcon.classList.remove('unlocked'); sealIcon.textContent = '🔒';
+    const diff = target - now; const days = Math.floor(diff / (1000 * 60 * 60 * 24)); const hours = Math.floor((diff / (1000 * 60 * 60)) % 24); const minutes = Math.floor((diff / 1000 / 60) % 60); const seconds = Math.floor((diff / 1000) % 60);
     statusText.textContent = `Unlocks in ${days}d ${hours}h ${minutes}m ${seconds}s`;
   }
-
   setInterval(() => { if (card.classList.contains('locked')) checkLock(); }, 1000);
   checkLock();
-
   function toggle() {
-    if (card.classList.contains('locked')) {
-      card.style.transform = 'translateX(-5px)';
-      setTimeout(() => card.style.transform = 'translateX(5px)', 50);
-      setTimeout(() => card.style.transform = 'translateX(-5px)', 100);
-      setTimeout(() => card.style.transform = 'translateX(0)', 150);
-      return;
-    }
+    if (card.classList.contains('locked')) { card.style.transform = 'translateX(-5px)'; setTimeout(() => card.style.transform = 'translateX(5px)', 50); setTimeout(() => card.style.transform = 'translateX(-5px)', 100); setTimeout(() => card.style.transform = 'translateX(0)', 150); return; }
     card.classList.toggle('open');
   }
-
   card.addEventListener('click', toggle);
   card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
 
   const hearts = document.getElementById('hearts');
   const glyphs = ['❤', '💕', '💗', '♥'];
   function spawnHeart() {
-    const h = document.createElement('span');
-    h.className = 'heart';
-    h.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
-    h.style.left = Math.random() * 100 + 'vw';
-    h.style.fontSize = 12 + Math.random() * 22 + 'px';
-    h.style.animationDuration = 6 + Math.random() * 8 + 's';
-    hearts.appendChild(h);
-    setTimeout(() => h.remove(), 15000);
+    const h = document.createElement('span'); h.className = 'heart'; h.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+    h.style.left = Math.random() * 100 + 'vw'; h.style.fontSize = 12 + Math.random() * 22 + 'px'; h.style.animationDuration = 6 + Math.random() * 8 + 's';
+    hearts.appendChild(h); setTimeout(() => h.remove(), 15000);
   }
   setInterval(spawnHeart, 450);
 </script>
-
 </body>
-          </html>
+</html>
