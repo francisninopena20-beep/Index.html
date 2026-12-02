@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>For Jodie ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Georgia&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #e75480;
+    --blush: #f8c8d4;
+    --gold: #d4af37;
+    --cream: #fff8f0;
+    --berry: #7a1f3d;
+    --evergreen: #3f5e4a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Georgia", serif;
+    background: radial-gradient(circle at 30% 20%, #ffe4ec, #ffd0dd 45%, #f7b7c9);
+    perspective: 1500px;
+    overflow: hidden; 
+    padding: 10px;
+  }
+
+  /* MAKES THE CARD TALL AND VERTICAL */
+  .stage { 
+    position: relative; 
+    width: 90vw; 
+    height: 85vh; /* Takes up 85% of the screen height */
+    max-width: 500px; 
+  }
+  
+  .postcard {
+    position: absolute; inset: 0;
+    transform-style: preserve-3d;
+    transition: transform 1.2s cubic-bezier(.4,.2,.2,1);
+    cursor: pointer;
+  }
+  
+  .postcard.locked { cursor: not-allowed; }
+  .postcard.open { transform: rotateY(-180deg); }
+
+  .face {
+    position: absolute; inset: 0;
+    backface-visibility: hidden;
+    border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(122,31,61,.35);
+    overflow: hidden;
+  }
+
+  .front {
+    background: radial-gradient(circle at 50% 45%, rgba(255,255,255,.55), transparent 60%), linear-gradient(135deg, var(--blush), var(--cream) 45%, #ffe9d6);
+    border: 3px solid var(--gold);
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 20px;
+  }
+  .front::before {
+    content: "";
+    position: absolute; inset: 10px;
+    border: 1px dashed rgba(212,175,55,.6);
+    border-radius: 12px;
+    pointer-events: none;
+  }
+  
+  .sprig { position: absolute; top: 15px; left: 15px; font-size: 1.5rem; color: var(--evergreen); opacity: 0.7; }
+  .stamp {
+    position: absolute; top: 15px; right: 15px;
+    width: 50px; height: 60px;
+    background: linear-gradient(135deg, var(--rose), var(--berry));
+    border: 2px dotted var(--cream);
+    border-radius: 6px;
+    display: grid; place-items: center;
+    color: var(--cream); font-size: 20px;
+    box-shadow: 0 6px 14px rgba(122,31,61,.25);
+    transform: rotate(6deg);
+  }
+  
+  .seal {
+    width: 100px; height: 100px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffe9a8, var(--gold) 60%, #b8912a);
+    display: grid; place-items: center;
+    font-size: 45px; color: #fff;
+    box-shadow: 0 12px 30px rgba(212,175,55,.5), inset 0 -6px 14px rgba(0,0,0,.15);
+    transition: all 0.3s ease;
+    margin: 0 auto;
+  }
+  
+  .seal.unlocked { animation: pulse 2.4s ease-in-out infinite; }
+  .seal.locked { filter: grayscale(0.6); opacity: 0.8; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+  
+  .to { margin-top: 15px; font-family: "Caveat", cursive; font-size: 2.5rem; color: var(--berry); }
+  .hint { margin-top: 5px; font-size: .8rem; letter-spacing: .15em; text-transform: uppercase; color: rgba(122,31,61,.65); min-height: 1.2em; }
+
+  .back {
+    transform: rotateY(180deg);
+    background: var(--cream);
+    border: 3px solid var(--gold);
+    position: relative;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+  }
+
+  /* Mobile Photo Grid */
+  .photo-layer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: auto; /* Pushes photos to bottom */
+  }
+  
+  .polaroid {
+    background: #fff;
+    padding: 4px 4px 12px 4px;
+    box-shadow: 0 4px 10px rgba(122,31,61,0.2);
+    border: 1px solid #eee;
+    position: relative;
+  }
+  
+  .polaroid img { width: 100%; aspect-ratio: 1/1; object-fit: cover; background: #f0f0f0; }
+  
+  /* Randomize the tilts slightly */
+  .polaroid:nth-child(even) { transform: rotate(3deg); }
+  .polaroid:nth-child(odd) { transform: rotate(-3deg); }
+  .polaroid:nth-child(3n) { transform: rotate(1deg); }
+
+  .letter-card {
+    background: rgba(255, 248, 240, 0.95);
+    border: 1px solid rgba(212,175,55,0.4);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 15px rgba(122,31,61,0.1);
+  }
+  
+  .letter-text {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--berry);
+    white-space: pre-wrap;
+  }
+  .letter-text b { color: var(--rose); }
+  .sig { display: block; margin-top: 15px; font-family: "Caveat", cursive; font-size: 1.6rem; color: var(--rose); text-align: right; }
+
+  .hearts { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .heart { position: absolute; bottom: -40px; font-size: 18px; color: var(--rose); opacity: 0.5; animation: floatUp linear infinite; }
+  @keyframes floatUp { to { transform: translateY(-110vh) rotate(360deg); opacity: 0; } }
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="stage">
+  <div class="postcard locked" id="card" role="button" tabindex="0" aria-label="Open postcard">
+    
+    <div class="face front">
+      <div class="sprig">🌿</div>
+      <div class="stamp">❤</div>
+      <div>
+        <div class="seal locked" id="sealIcon">🔒</div>
+        <div class="to">For Jodie</div>
+        <div class="hint" id="statusText">Calculating time...</div>
+      </div>
+    </div>
+
+    <div class="face back">
+      
+      <div class="letter-card">
+        <div class="letter-text"><b>Hiiii, my PIKONNNNN ❤️</b>
+
+I just want you to know how much you mean to me. I'm so grateful to have you in my life. You make even my ordinary days better just by being there.
+
+I know we're not perfect, and sometimes we misunderstand each other, but I want us to keep understanding, supporting, and choosing each other. I don't expect everything to be perfect. I just want us to keep growing together.
+
+I hope you never doubt how much I care about you. I'm proud of you, even for the little things you do. And whenever life gets difficult, I hope you remember that you don't have to face everything alone.
+
+Thank you for being part of my life and making me happy in ways you probably don't even realize. I may not always have the right words, but I'll always try to show you how much you mean to me. I love you so much. ❤️
+<span class="sig">Love, France</span></div>
+      </div>
+
+      <div class="photo-layer">
+        <div class="polaroid"><img src="IMG_20261023_225245_010.jpg" alt="Memory 1" loading="lazy"></div>
+        <div class="polaroid"><img src="IMG_20261023_225247_413.jpg" alt="Memory 2" loading="lazy"></div>
+        <div class="polaroid"><img src="IMG_20261130_192833_035_4.jpg" alt="Memory 3" loading="lazy"></div>
+        <div class="polaroid"><img src="IMG_20261130_192833_203_8.jpg" alt="Memory 4" loading="lazy"></div>
+        <div class="polaroid"><img src="IMG_20261130_192833_263_9.jpg" alt="Memory 5" loading="lazy"></div>
+        <div class="polaroid"><img src="IMG_20261130_192839_506_6.jpg" alt="Memory 6" loading="lazy"></div>
+        <div class="polaroid"><img src="IMG_20261130_192841_597_24.jpg" alt="Memory 7" loading="lazy"></div>
+        <div class="polaroid"><img src="IMG_20261130_192846_076_2.jpg" alt="Memory 8" loading="lazy"></div>
+        <div class="polaroid"><img src="IMG_20261130_192846_297_7.jpg" alt="Memory 9" loading="lazy"></div>
+        <div class="polaroid"><img src="IMG_20261130_192853_628_12.jpg" alt="Memory 10" loading="lazy"></div>
+        <div class="polaroid"><img src="IMG_20261202_010023_395.jpg" alt="Memory 11" loading="lazy"></div>
+        <div class="polaroid"><img src="Messenger_creation_14D215C1-B0FD-4CC4-ACFF-1924B09CB823.jpeg" alt="Memory 12" loading="lazy"></div>
+        <div class="polaroid"><img src="Messenger_creation_D62D3272-468D-47F5-A7B0-27F4E0F3966F.jpeg" alt="Memory 13" loading="lazy"></div>
+        <div class="polaroid"><img src="received_1067056845793215.jpeg" alt="Memory 14" loading="lazy"></div>
+        <div class="polaroid"><img src="received_960769223398891.jpeg" alt="Memory 15" loading="lazy"></div>
+      </div>
+      
+    </div>
+  </div>
+</div>
+
+<script>
+  const card = document.getElementById('card');
+  const sealIcon = document.getElementById('sealIcon');
+  const statusText = document.getElementById('statusText');
+  const isTestMode = window.location.search.includes('test');
+
+  function getTargetDate() { const now = new Date(); return new Date(`${now.getFullYear()}-12-03T00:00:00+08:00`); }
+  function checkLock() {
+    if (isTestMode) { unlockCard(); return; }
+    const now = new Date(); let target = getTargetDate();
+    if (now > target && now.getMonth() === 11 && now.getDate() > 3) { target = new Date(`${now.getFullYear() + 1}-12-03T00:00:00+08:00`); }
+    if (now >= target) { unlockCard(); } else { lockCard(target, now); }
+  }
+  function unlockCard() { card.classList.remove('locked'); sealIcon.classList.remove('locked'); sealIcon.classList.add('unlocked'); sealIcon.textContent = '❤'; statusText.textContent = 'Tap to open'; statusText.style.color = 'var(--rose)'; statusText.style.fontWeight = 'bold'; }
+  function lockCard(target, now) {
+    card.classList.add('locked'); sealIcon.classList.add('locked'); sealIcon.classList.remove('unlocked'); sealIcon.textContent = '🔒';
+    const diff = target - now; const days = Math.floor(diff / (1000 * 60 * 60 * 24)); const hours = Math.floor((diff / (1000 * 60 * 60)) % 24); const minutes = Math.floor((diff / 1000 / 60) % 60); const seconds = Math.floor((diff / 1000) % 60);
+    statusText.textContent = `Unlocks in ${days}d ${hours}h ${minutes}m ${seconds}s`;
+  }
+  setInterval(() => { if (card.classList.contains('locked')) checkLock(); }, 1000);
+  checkLock();
+  function toggle() {
+    if (card.classList.contains('locked')) { card.style.transform = 'translateX(-5px)'; setTimeout(() => card.style.transform = 'translateX(5px)', 50); setTimeout(() => card.style.transform = 'translateX(-5px)', 100); setTimeout(() => card.style.transform = 'translateX(0)', 150); return; }
+    card.classList.toggle('open');
+  }
+  card.addEventListener('click', toggle);
+  card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+
+  const hearts = document.getElementById('hearts');
+  const glyphs = ['❤', '💕', '💗', '♥'];
+  function spawnHeart() {
+    const h = document.createElement('span'); h.className = 'heart'; h.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+    h.style.left = Math.random() * 100 + 'vw'; h.style.fontSize = 12 + Math.random() * 22 + 'px'; h.style.animationDuration = 6 + Math.random() * 8 + 's';
+    hearts.appendChild(h); setTimeout(() => h.remove(), 15000);
+  }
+  setInterval(spawnHeart, 450);
+</script>
+</body>
+  </html>
